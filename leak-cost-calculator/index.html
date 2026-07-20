@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leak Cost Calculator | Loveland CO Drip and Toilet</title>
+<meta name="description" content="See what a dripping faucet, running toilet, or irrigation leak costs on real Loveland Utilities 2026 rates, including the WQA winter sewer rule.">
+<link rel="canonical" href="https://lovelandleakrepairpros.com/leak-cost-calculator/">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="preload" as="image" href="/images/hero-loveland.webp">
+<meta property="og:title" content="Leak Cost Calculator | Loveland CO Drip and Toilet">
+<meta property="og:description" content="See what a dripping faucet, running toilet, or irrigation leak costs on real Loveland Utilities 2026 rates, including the WQA winter sewer rule.">
+<meta property="og:url" content="https://lovelandleakrepairpros.com/leak-cost-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lovelandleakrepairpros.com/images/hero-loveland.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Plumber",
+  "@id": "https://lovelandleakrepairpros.com/#business",
+  "name": "Loveland Leak Repair Pros",
+  "telephone": "+13035523896",
+  "url": "https://lovelandleakrepairpros.com/leak-cost-calculator/",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "4250 Wilson Ave",
+    "addressLocality": "Loveland",
+    "addressRegion": "CO",
+    "postalCode": "80537",
+    "addressCountry": "US"
+  },
+  "geo": {"@type": "GeoCoordinates", "latitude": 40.3978, "longitude": -105.0747},
+  "areaServed": ["Loveland", "Berthoud", "Windsor", "Johnstown", "Milliken", "Timnath", "Wellington", "Severance", "Mead"],
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "00:00", "closes": "23:59"
+  }]
+}
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"Home","item":"https://lovelandleakrepairpros.com/"},
+ {"@type":"ListItem","position":2,"name":"Leak Cost Calculator","item":"https://lovelandleakrepairpros.com/leak-cost-calculator/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"How much does a dripping faucet cost per year in Loveland?","acceptedAnswer":{"@type":"Answer","text":"A faucet dripping at 60 drips per minute wastes about 6 gallons per day, roughly 2,200 gallons per year. At Loveland Utilities 2026 rates of $4.27 per 1,000 gallons for water and $6.21 per 1,000 gallons for wastewater, that adds about $23 per year to a combined water and wastewater bill."}},
+ {"@type":"Question","name":"Does a winter leak raise my Loveland sewer bill?","acceptedAnswer":{"@type":"Answer","text":"Yes. Loveland Utilities uses your December, January, and February water use to calculate a Winter Quarter Average that caps your wastewater charge in other months. An indoor leak running in those months inflates the WQA and can raise wastewater charges for the next 12 months."}},
+ {"@type":"Question","name":"What is the Loveland Utilities WQA?","acceptedAnswer":{"@type":"Answer","text":"The Winter Quarter Average is calculated from your water consumption in December, January, and February. It is updated each March and sets the ceiling on your monthly wastewater charge for the following year. Months when your water use exceeds the WQA use the WQA as the wastewater billing quantity instead of actual use."}},
+ {"@type":"Question","name":"Does an irrigation leak raise my Loveland wastewater bill?","acceptedAnswer":{"@type":"Answer","text":"Outdoor irrigation leaks that drain to the yard do not reach the sewer system. The wastewater portion of your Loveland Utilities bill is not affected in months when outdoor use pushes total use above your WQA. The WQA cap keeps wastewater charges at the winter average in those months."}}]}
+</script>
+
+
+<style>
+.tool-wrap{max-width:720px;margin:0 auto;padding:0 1rem 3rem}
+.tool-section{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin:1.5rem 0;box-shadow:var(--shadow)}
+.tool-label{display:block;font-weight:600;margin-bottom:.35rem;color:var(--text)}
+.tool-row{margin-bottom:1.1rem}
+.tool-input{width:100%;padding:.55rem .75rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:1rem;box-sizing:border-box}
+.tool-input:focus{outline:none;border-color:var(--primary)}
+.tool-select{width:100%;padding:.55rem .75rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:1rem;background:#fff;box-sizing:border-box}
+.type-btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem}
+.type-btn{padding:.45rem .9rem;border:2px solid var(--border);border-radius:var(--radius);background:#fff;cursor:pointer;font-size:.9rem;font-weight:600}
+.type-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.drip-btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}
+.drip-btn{padding:.4rem .8rem;border:2px solid var(--border);border-radius:var(--radius);background:#fff;cursor:pointer;font-size:.85rem}
+.drip-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.toggle-row{display:flex;align-items:center;gap:.6rem;cursor:pointer;font-weight:600;margin-bottom:1rem}
+.toggle-switch{position:relative;display:inline-block;width:44px;height:24px;flex-shrink:0}
+.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:#ccc;border-radius:24px;transition:.2s}
+.toggle-slider:before{content:"";position:absolute;width:18px;height:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
+.toggle-switch input:checked + .toggle-slider{background:var(--primary)}
+.toggle-switch input:checked + .toggle-slider:before{transform:translateX(20px)}
+.result-live{background:#f0fdf4;border:2px solid var(--accent);border-radius:var(--radius);padding:1.5rem;margin:1.5rem 0}
+.result-big{font-size:2.2rem;font-weight:800;color:var(--primary);line-height:1.1}
+.result-sub{color:#555;font-size:.95rem;margin-bottom:1rem}
+.result-row{display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid var(--border);font-size:.95rem}
+.result-row:last-child{border-bottom:none}
+.note-box{background:#e3f2fd;border-left:4px solid #1565c0;border-radius:var(--radius);padding:1rem 1.2rem;margin:.8rem 0;font-size:.92rem}
+.warn-box{background:#fff3e0;border-left:4px solid #ef6c00;border-radius:var(--radius);padding:1rem 1.2rem;margin:.8rem 0;font-size:.92rem}
+.equiv-box{background:#f3e5f5;border-left:4px solid #7b1fa2;border-radius:var(--radius);padding:.8rem 1.2rem;margin:.8rem 0;font-size:.92rem;font-style:italic}
+.cta-tool{display:block;text-align:center;background:var(--accent);color:#fff;padding:.85rem 1.5rem;border-radius:var(--radius);font-weight:700;font-size:1.05rem;text-decoration:none;margin:1.5rem 0}
+.cta-tool:hover{opacity:.9}
+.fixture-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem}
+.fixture-row label{font-weight:600;white-space:nowrap}
+.fixture-input{width:70px;padding:.45rem .6rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:1rem;text-align:center}
+.hidden-row{display:none}
+@media(max-width:520px){.result-big{font-size:1.7rem}.type-btns{flex-direction:column}}
+</style>
+
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="top-strip"></div>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="logo-lockup" href="/">
+      <img src="/images/logo.png"
+           alt="Loveland Leak Repair Pros — Licensed Leak Detection, Loveland CO"
+           width="220" height="80"
+           loading="eager"
+           class="site-logo">
+    </a>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false" id="navToggle">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-menu" id="navMenu">
+      <li class="has-drop">
+        <button class="drop-toggle" aria-expanded="false">Services ▾</button>
+        <ul class="dropdown">
+          <li><a href="/services/slab-leak-detection-and-repair/">Slab Leak Detection & Repair</a></li>
+          <li><a href="/services/basement-leak-detection-and-repair/">Basement Leak Detection & Repair</a></li>
+          <li><a href="/services/pinhole-leak-detection-and-repair/">Pinhole Leak Detection & Repair</a></li>
+          <li><a href="/services/foundation-leak-detection-and-repair/">Foundation Leak Detection & Repair</a></li>
+          <li><a href="/services/sewer-line-leak-detection-and-repair/">Sewer Line Leak Detection & Repair</a></li>
+          <li><a href="/services/water-heater-leak-detection-and-repair/">Water Heater Leak Detection & Repair</a></li>
+          <li><a class="view-all" href="/services/">View All 45 Services →</a></li>
+        </ul>
+      </li>
+      <li class="has-drop">
+        <button class="drop-toggle" aria-expanded="false">Service Areas ▾</button>
+        <ul class="dropdown">
+          <li><a href="/locations/downtown-loveland/">Downtown Loveland</a></li>
+          <li><a href="/locations/centerra/">Centerra</a></li>
+          <li><a href="/locations/mariana-butte/">Mariana Butte</a></li>
+          <li><a href="/locations/lakeshore-loveland/">Lakeshore Loveland</a></li>
+          <li><a href="/locations/boyd-lake/">Boyd Lake</a></li>
+          <li><a href="/locations/berthoud-co/">Berthoud, CO</a></li>
+          <li><a class="view-all" href="/locations/">View All 30 Areas →</a></li>
+        </ul>
+      </li>
+      <li class="has-drop">
+        <button class="drop-toggle" aria-expanded="false">Tools ▾</button>
+        <ul class="dropdown">
+          <li><a href="/hidden-water-leak-detector/">Leak Detector</a></li>
+          <li><a href="/leak-cost-calculator/">Cost Calculator</a></li>
+          <li><a href="/slab-leak-risk-checker/">Slab Risk Checker</a></li>
+          <li><a href="/hot-tub-leak-checker/">Hot Tub Checker</a></li>
+          <li><a href="/will-my-pipes-freeze/">Freeze Risk Tool</a></li>
+        </ul>
+      </li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a class="nav-phone" href="tel:+13035523896">✆ (303) 552-3896</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+<script>
+(function(){
+  "use strict";
+
+  var WATER_RATE=4.27,SEWER_RATE=6.21;
+
+  function fmt(n,d){return n.toFixed(d===undefined?2:d).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+
+  function setType(t){
+    ["drip","toilet","trickle","irrigation"].forEach(function(x){
+      var row=document.getElementById("row-"+x);
+      var btn=document.getElementById("btn-"+x);
+      if(row) row.style.display=(x===t)?"block":"none";
+      if(btn){
+        btn.className=(x===t)?"type-btn active":"type-btn";
+        btn.setAttribute("aria-pressed",x===t?"true":"false");
+      }
+    });
+    document.getElementById("cc-type").value=t;
+    calcCost();
+  }
+
+  function setDrip(n){
+    document.getElementById("cc-drips").value=n;
+    document.querySelectorAll(".drip-btn").forEach(function(b){
+      b.className=(parseInt(b.getAttribute("data-drips"))===n)?"drip-btn active":"drip-btn";
+    });
+    calcCost();
+  }
+
+  function calcCost(){
+    var type=document.getElementById("cc-type").value;
+    var gpd=0;
+    var isOutdoor=(type==="irrigation");
+
+    if(type==="drip"){
+      var drips=parseFloat(document.getElementById("cc-drips").value)||0;
+      gpd=(drips*60*24)/15140;
+    } else if(type==="toilet"){
+      gpd=parseFloat(document.getElementById("cc-toilet-gpd").value)||480;
+    } else if(type==="trickle"){
+      var gph=parseFloat(document.getElementById("cc-trickle-gph").value)||0;
+      gpd=gph*24;
+    } else if(type==="irrigation"){
+      var igh=parseFloat(document.getElementById("cc-irrig-gph").value)||60;
+      gpd=igh*24;
+    }
+
+    var fixtures=parseInt(document.getElementById("cc-fixtures").value)||1;
+    gpd=gpd*Math.max(1,fixtures);
+
+    var gpm=gpd*30.44;
+    var gpy=gpd*365;
+    var waterM=(gpm/1000)*WATER_RATE;
+    var sewerM=isOutdoor?0:(gpm/1000)*SEWER_RATE;
+    var combinedM=waterM+sewerM;
+    var combinedY=combinedM*12;
+
+    document.getElementById("cc-gpd").textContent=fmt(gpd,1);
+    document.getElementById("cc-gpm").textContent=fmt(gpm,0);
+    document.getElementById("cc-gpy").textContent=fmt(gpy,0);
+    document.getElementById("cc-monthly").textContent=fmt(combinedM,2);
+    document.getElementById("cc-yearly").textContent=fmt(combinedY,2);
+    document.getElementById("cc-water-m").textContent=fmt(waterM,2);
+    document.getElementById("cc-sewer-m").textContent=fmt(sewerM,2);
+
+    var irrigNote=document.getElementById("cc-irrig-note");
+    irrigNote.style.display=isOutdoor?"block":"none";
+
+    var winter=document.getElementById("cc-winter").checked;
+    var wNote=document.getElementById("cc-winter-note");
+    var sNote=document.getElementById("cc-summer-note");
+    if(!isOutdoor&&winter){
+      var annSewer=(gpm/1000)*SEWER_RATE*12;
+      document.getElementById("cc-wqa-impact").textContent=fmt(annSewer,2);
+      wNote.style.display="block";sNote.style.display="none";
+    } else {
+      wNote.style.display="none";
+      sNote.style.display=(!isOutdoor)?"block":"none";
+    }
+
+    var gallonsRef=Math.round(gpy);
+    var equivEl=document.getElementById("cc-equiv");
+    if(gallonsRef>10000){
+      equivEl.textContent="That is about "+fmt(gallonsRef/748,0)+" cubic feet of water, enough to fill a typical Loveland backyard hot tub about "+fmt(gallonsRef/400,0)+" times.";
+    } else if(gallonsRef>500){
+      equivEl.textContent="That is about "+fmt(gallonsRef/100,0)+" hundred-gallon bathtub fills wasted every year.";
+    } else {
+      equivEl.textContent="That is about "+gallonsRef+" gallons wasted each year.";
+    }
+
+    document.getElementById("cc-result").style.display=gpd>0?"block":"none";
+  }
+
+  document.addEventListener("DOMContentLoaded",function(){
+    document.getElementById("btn-drip").addEventListener("click",function(){setType("drip");});
+    document.getElementById("btn-toilet").addEventListener("click",function(){setType("toilet");});
+    document.getElementById("btn-trickle").addEventListener("click",function(){setType("trickle");});
+    document.getElementById("btn-irrigation").addEventListener("click",function(){setType("irrigation");});
+    document.querySelectorAll(".drip-btn").forEach(function(b){
+      b.addEventListener("click",function(){setDrip(parseInt(b.getAttribute("data-drips")));});
+    });
+    ["cc-drips","cc-toilet-gpd","cc-trickle-gph","cc-irrig-gph","cc-fixtures"].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) el.addEventListener("input",calcCost);
+    });
+    document.getElementById("cc-winter").addEventListener("change",calcCost);
+    setType("drip");
+  });
+})();
+</script>
+
+<div class="container breadcrumb"><a href="/">Home</a> › Leak Cost Calculator</div>
+
+<section class="hero">
+  <div class="container">
+    <p class="hero-eyebrow">Leak Cost Calculator · Loveland Utilities 2026 Rates</p>
+    <h1>How Much Is That Leak Costing You?<br><em>(Loveland Utilities Rates)</em></h1>
+    <p class="hero-sub">See the real dollar cost of a dripping faucet, running toilet, or irrigation leak using current Loveland Utilities 2026 water and wastewater rates, including the WQA winter sewer mechanic.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="tel:+13035523896">✆ Call (303) 552-3896</a>
+    </div>
+  </div>
+</section>
+
+<div class="tool-wrap">
+
+<p>Most online drip calculators use a generic national water rate and ignore wastewater entirely. This one uses Loveland Utilities current rates: <strong>$4.27 per 1,000 gallons</strong> for water and <strong>$6.21 per 1,000 gallons</strong> for wastewater. It also accounts for the Winter Quarter Average: a leak running in December, January, or February can inflate the WQA and raise the wastewater portion of your bill for the next 12 months.</p>
+
+<p>These rates are effective January 1, 2026 for inside city limits, 3/4-inch residential meter. If your Loveland address is in a newer development served by Fort Collins-Loveland Water District (FCLWD), your rates differ from those shown here.</p>
+
+<div class="tool-section">
+<h2>Select Your Leak Type</h2>
+
+<input type="hidden" id="cc-type" value="drip">
+
+<div class="type-btns">
+  <button id="btn-drip" class="type-btn active" type="button" aria-pressed="true">Dripping faucet</button>
+  <button id="btn-toilet" class="type-btn" type="button" aria-pressed="false">Running toilet</button>
+  <button id="btn-trickle" class="type-btn" type="button" aria-pressed="false">Steady trickle</button>
+  <button id="btn-irrigation" class="type-btn" type="button" aria-pressed="false">Sprinkler / irrigation</button>
+</div>
+
+<div id="row-drip" style="display:block">
+  <div class="tool-row">
+    <label class="tool-label">Drip rate</label>
+    <div class="drip-btns">
+      <button class="drip-btn" type="button" data-drips="10">Slow (10/min)</button>
+      <button class="drip-btn active" type="button" data-drips="60">Steady (60/min)</button>
+      <button class="drip-btn" type="button" data-drips="120">Fast (120/min)</button>
+    </div>
+    <input class="tool-input" id="cc-drips" type="number" min="1" step="1" value="60" style="margin-top:.6rem;width:140px" placeholder="drips/min">
+    <span style="font-size:.85rem;color:#666;display:block;margin-top:.3rem">Or enter drips per minute above</span>
+  </div>
+</div>
+
+<div id="row-toilet" class="hidden-row">
+  <div class="tool-row">
+    <label class="tool-label" for="cc-toilet-gpd">Gallons per day (running toilet)</label>
+    <input class="tool-input" id="cc-toilet-gpd" type="number" min="1" step="1" value="480" style="width:140px">
+    <span style="font-size:.85rem;color:#666;display:block;margin-top:.3rem">A running toilet wastes 200 to 700+ gallons per day. Default is 480.</span>
+  </div>
+</div>
+
+<div id="row-trickle" class="hidden-row">
+  <div class="tool-row">
+    <label class="tool-label" for="cc-trickle-gph">Gallons per hour</label>
+    <input class="tool-input" id="cc-trickle-gph" type="number" min="0.1" step="0.1" value="1" style="width:140px">
+  </div>
+</div>
+
+<div id="row-irrigation" class="hidden-row">
+  <div class="tool-row">
+    <label class="tool-label" for="cc-irrig-gph">Gallons per hour (irrigation leak)</label>
+    <input class="tool-input" id="cc-irrig-gph" type="number" min="1" step="1" value="60" style="width:140px">
+    <span style="font-size:.85rem;color:#666;display:block;margin-top:.3rem">Outdoor irrigation leaks do not go to the sewer. Only the water rate applies.</span>
+  </div>
+</div>
+
+<div class="fixture-row">
+  <label class="tool-label" for="cc-fixtures" style="margin-bottom:0">Number of leaking fixtures:</label>
+  <input class="fixture-input" id="cc-fixtures" type="number" min="1" max="20" step="1" value="1">
+</div>
+
+<div class="tool-row" style="margin-top:1rem">
+  <label class="toggle-row">
+    <span class="toggle-switch">
+      <input type="checkbox" id="cc-winter">
+      <span class="toggle-slider"></span>
+    </span>
+    It is currently December, January, or February (WQA window)
+  </label>
+</div>
+</div>
+
+<div id="cc-result" style="display:none">
+<div class="result-live">
+  <div class="result-big">$<span id="cc-monthly">0.00</span>/mo</div>
+  <div class="result-sub">Combined water and wastewater added to your Loveland Utilities bill</div>
+
+  <div class="result-row"><span>Gallons per day</span><strong><span id="cc-gpd">0</span></strong></div>
+  <div class="result-row"><span>Gallons per month</span><strong><span id="cc-gpm">0</span></strong></div>
+  <div class="result-row"><span>Gallons per year</span><strong><span id="cc-gpy">0</span></strong></div>
+  <div class="result-row"><span>Annual cost (water + wastewater)</span><strong>$<span id="cc-yearly">0.00</span>/yr</strong></div>
+  <div class="result-row"><span>Water portion (at $4.27/1,000 gal)</span><strong>$<span id="cc-water-m">0.00</span>/mo</strong></div>
+  <div class="result-row"><span>Wastewater portion (at $6.21/1,000 gal)</span><strong>$<span id="cc-sewer-m">0.00</span>/mo</strong></div>
+
+  <div id="cc-irrig-note" class="note-box" style="display:none;margin-top:1rem">
+    Outdoor irrigation leaks drain to the yard, not the sewer. The wastewater portion of your Loveland Utilities bill is not affected. In summer months, the WQA cap also means wastewater charges stay at your winter average regardless of how much outdoor water you use. Only the water rate applies to an irrigation leak.
+  </div>
+  <div id="cc-winter-note" class="warn-box" style="display:none">
+    A leak running in December, January, or February inflates the WQA that Loveland Utilities uses to set your wastewater cap for the next year. Estimated added wastewater impact: about <strong>$<span id="cc-wqa-impact">0.00</span></strong> over 12 months beyond the monthly cost above.
+  </div>
+  <div id="cc-summer-note" class="note-box" style="display:none">
+    Outside the December, January, February WQA window, this leak adds to both your water and wastewater bills at the rates shown based on actual monthly use.
+  </div>
+
+  <div id="cc-equiv" class="equiv-box"></div>
+
+  <a class="cta-tool" href="tel:+13035523896">✆ Call (303) 552-3896 to Fix the Leak</a>
+</div>
+</div>
+
+<p>A leaking <a href="/services/faucet-leak-detection-and-repair/">faucet</a> or <a href="/services/toilet-leak-detection-and-repair/">running toilet</a> often costs less than $50 to fix but wastes thousands of gallons per year. For underground <a href="/services/irrigation-leak-detection-and-repair/">irrigation leaks</a> or a high bill you cannot trace to a visible source, professional <a href="/services/pipe-leak-detection-and-repair/">pipe leak detection</a> finds the cause without opening walls.</p>
+
+<div class="tool-section">
+<h2>Frequently Asked Questions</h2>
+
+<h3>How much does a dripping faucet cost per year in Loveland?</h3>
+<p>A faucet dripping at 60 drips per minute wastes about 6 gallons per day, roughly 2,200 gallons per year. At Loveland Utilities 2026 rates of $4.27 per 1,000 gallons for water and $6.21 per 1,000 gallons for wastewater, that adds about $23 per year combined. A fast-dripping faucet at 120 drips per minute doubles that cost.</p>
+
+<h3>What is the Loveland Utilities WQA?</h3>
+<p>The Winter Quarter Average is calculated from your water use in December, January, and February. It is updated each March and sets the ceiling on your monthly wastewater charge for the following year. Months when your actual use exceeds the WQA use the WQA as the billing quantity for wastewater, capping your sewer charge at the winter level.</p>
+
+<h3>Does a winter indoor leak raise my wastewater bill?</h3>
+<p>Yes. An indoor leak that runs during December, January, or February adds to your actual water consumption in those months, inflating the WQA that Loveland Utilities sets in March. This can raise your wastewater charge for the next 12 months, extending the financial impact of a single winter leak well beyond the months it actually ran.</p>
+
+<h3>Does an outdoor irrigation leak raise my wastewater bill?</h3>
+<p>No. Water from irrigation leaks drains to the yard and does not reach the sewer system. The wastewater portion of your Loveland Utilities bill is not affected by outdoor water use, and in summer months the WQA cap keeps your sewer charge at the winter average regardless of total outdoor use.</p>
+</div>
+
+<p style="font-size:.8rem;color:#666;text-align:center;margin-top:1rem">Embed this tool on your site: <code style="background:#f5f5f5;padding:2px 6px;border-radius:3px">&lt;iframe src="https://lovelandleakrepairpros.com/embed/leak-cost-calculator" width="100%" height="620" style="border:0" title="Leak Cost Calculator"&gt;&lt;/iframe&gt;</code></p>
+
+</div>
+
+</main>
+
+<div class="cta-band section">
+  <div class="container">
+    <h2>Need a Leak Found and Fixed in Loveland?</h2>
+    <p style="max-width:640px;">One call reaches a licensed Colorado leak specialist serving Loveland and the surrounding Larimer County communities, day or night.</p>
+    <a class="btn-primary" href="tel:+13035523896">✆ Call (303) 552-3896</a>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Loveland Leak Repair Pros</h4>
+        <p>Leak detection and leak repair for Loveland, CO homes and businesses. Licensed in Colorado, DORA license on file. Serving the Big Thompson Valley 24/7.</p>
+        <p class="footer-nap">4250 Wilson Ave, Loveland, CO 80537<br>
+        <a href="tel:+13035523896">(303) 552-3896</a><br>
+        Open 24 hours, 7 days a week</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/profile.php?id=61591885735762" target="_blank" rel="noopener noreferrer" aria-label="Loveland Leak Repair Pros on Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>
+            Facebook
+          </a>
+          <a href="https://www.instagram.com/lovelandleakrepairpros0/" target="_blank" rel="noopener noreferrer" aria-label="Loveland Leak Repair Pros on Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            Instagram
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/services/slab-leak-detection-and-repair/">Slab Leak Repair</a></li>
+          <li><a href="/services/basement-leak-detection-and-repair/">Basement Leak Repair</a></li>
+          <li><a href="/services/pinhole-leak-detection-and-repair/">Pinhole Leak Repair</a></li>
+          <li><a href="/services/foundation-leak-detection-and-repair/">Foundation Leak Repair</a></li>
+          <li><a href="/services/sewer-line-leak-detection-and-repair/">Sewer Line Leak Repair</a></li>
+          <li><a href="/services/water-heater-leak-detection-and-repair/">Water Heater Leak Repair</a></li>
+          <li><a href="/services/sump-pump-leak-detection-and-repair/">Sump Pump Leak Repair</a></li>
+          <li><a href="/services/">All 45 Services</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <h4>Service Areas</h4>
+        <ul>
+          <li><a href="/locations/downtown-loveland/">Downtown Loveland</a></li>
+          <li><a href="/locations/centerra/">Centerra</a></li>
+          <li><a href="/locations/mariana-butte/">Mariana Butte</a></li>
+          <li><a href="/locations/boyd-lake/">Boyd Lake</a></li>
+          <li><a href="/locations/loveland-80537/">Loveland 80537</a></li>
+          <li><a href="/locations/loveland-80538/">Loveland 80538</a></li>
+          <li><a href="/locations/berthoud-co/">Berthoud, CO</a></li>
+          <li><a href="/locations/">All 30 Areas</a></li>
+          
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/hidden-water-leak-detector/">Leak Detector</a></li>
+          <li><a href="/leak-cost-calculator/">Cost Calculator</a></li>
+          <li><a href="/slab-leak-risk-checker/">Slab Risk Checker</a></li>
+          <li><a href="/will-my-pipes-freeze/">Freeze Risk</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Loveland Leak Repair Pros</span>
+      <span>Loveland, Colorado · Larimer County</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-call">
+  <a href="tel:+13035523896">✆ Call Now (303) 552-3896</a>
+</div>
+
+<script>
+(function(){
+  var t=document.getElementById('navToggle'),m=document.getElementById('navMenu');
+  if(t){t.addEventListener('click',function(){var o=m.classList.toggle('open');t.setAttribute('aria-expanded',o);});}
+  document.querySelectorAll('.has-drop > .drop-toggle').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var li=b.parentElement,was=li.classList.contains('open');
+      document.querySelectorAll('.has-drop.open').forEach(function(x){x.classList.remove('open');x.querySelector('.drop-toggle').setAttribute('aria-expanded','false');});
+      if(!was){li.classList.add('open');b.setAttribute('aria-expanded','true');}
+    });
+  });
+  document.addEventListener('click',function(){
+    document.querySelectorAll('.has-drop.open').forEach(function(x){x.classList.remove('open');x.querySelector('.drop-toggle').setAttribute('aria-expanded','false');});
+  });
+})();
+</script>
+</body>
+</html>

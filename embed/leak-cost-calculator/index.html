@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leak Cost Calculator | Loveland Utilities Rates</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--primary:#BE123C;--accent:#15803D;--border:#e0e0e0;--radius:6px;--text:#1a1a1a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;font-size:16px;color:var(--text);background:transparent;padding:1rem}
+h2{font-size:1.1rem;margin-bottom:1rem;color:var(--primary)}
+.tool-label{display:block;font-weight:600;margin-bottom:.3rem;font-size:.9rem}
+.tool-row{margin-bottom:.9rem}
+.tool-input{width:100%;padding:.5rem .65rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:.95rem}
+.tool-select{width:100%;padding:.5rem .65rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:.95rem;background:#fff}
+.type-btns{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem}
+.type-btn{padding:.35rem .75rem;border:2px solid var(--border);border-radius:var(--radius);background:#fff;cursor:pointer;font-size:.83rem;font-weight:600}
+.type-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.drip-btns{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.35rem}
+.drip-btn{padding:.3rem .65rem;border:2px solid var(--border);border-radius:var(--radius);background:#fff;cursor:pointer;font-size:.8rem}
+.drip-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.toggle-row{display:flex;align-items:center;gap:.5rem;cursor:pointer;font-weight:600;font-size:.88rem;margin-bottom:.8rem}
+.toggle-switch{position:relative;display:inline-block;width:38px;height:20px;flex-shrink:0}
+.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:#ccc;border-radius:20px;transition:.2s}
+.toggle-slider:before{content:"";position:absolute;width:14px;height:14px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
+.toggle-switch input:checked + .toggle-slider{background:var(--primary)}
+.toggle-switch input:checked + .toggle-slider:before{transform:translateX(18px)}
+.result-live{background:#f0fdf4;border:2px solid var(--accent);border-radius:var(--radius);padding:1rem;margin:1rem 0}
+.result-big{font-size:1.8rem;font-weight:800;color:var(--primary);line-height:1.1}
+.result-sub{color:#555;font-size:.82rem;margin-bottom:.75rem}
+.result-row{display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid var(--border);font-size:.83rem}
+.result-row:last-child{border-bottom:none}
+.note{background:#e3f2fd;border-left:3px solid #1565c0;border-radius:3px;padding:.7rem .9rem;margin:.5rem 0;font-size:.8rem}
+.warn{background:#fff3e0;border-left:3px solid #ef6c00;border-radius:3px;padding:.7rem .9rem;margin:.5rem 0;font-size:.8rem}
+.btn-cta{display:block;text-align:center;background:var(--accent);color:#fff;padding:.65rem 1rem;border-radius:var(--radius);font-weight:700;font-size:.95rem;text-decoration:none;margin:.75rem 0}
+.powered{text-align:center;font-size:.72rem;color:#888;margin-top:.5rem}
+.powered a{color:var(--primary);text-decoration:none}
+.fixture-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.fixture-row label{font-weight:600;font-size:.88rem;white-space:nowrap}
+.fixture-input{width:55px;padding:.35rem .5rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:.9rem;text-align:center}
+.hidden-row{display:none}
+</style>
+</head>
+<body>
+<script>
+(function(){
+  "use strict";
+  var WATER_RATE=4.27,SEWER_RATE=6.21;
+  function fmt(n,d){return n.toFixed(d===undefined?2:d).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+
+  function setType(t){
+    ["drip","toilet","trickle","irrigation"].forEach(function(x){
+      var r=document.getElementById("er-"+x);var b=document.getElementById("eb-"+x);
+      if(r)r.style.display=(x===t)?"block":"none";
+      if(b){b.className=(x===t)?"type-btn active":"type-btn";b.setAttribute("aria-pressed",x===t?"true":"false");}
+    });
+    document.getElementById("ec-type").value=t;
+    calc();
+  }
+
+  function setDrip(n){
+    document.getElementById("ec-drips").value=n;
+    document.querySelectorAll(".drip-btn").forEach(function(b){
+      b.className=(parseInt(b.getAttribute("data-drips"))===n)?"drip-btn active":"drip-btn";
+    });
+    calc();
+  }
+
+  function calc(){
+    var type=document.getElementById("ec-type").value;
+    var gpd=0,isOut=(type==="irrigation");
+    if(type==="drip"){gpd=((parseFloat(document.getElementById("ec-drips").value)||0)*60*24)/15140;}
+    else if(type==="toilet"){gpd=parseFloat(document.getElementById("ec-toilet-gpd").value)||480;}
+    else if(type==="trickle"){gpd=(parseFloat(document.getElementById("ec-trickle-gph").value)||0)*24;}
+    else if(type==="irrigation"){gpd=(parseFloat(document.getElementById("ec-irrig-gph").value)||60)*24;}
+    var fix=parseInt(document.getElementById("ec-fixtures").value)||1;
+    gpd=gpd*Math.max(1,fix);
+    var gpm=gpd*30.44,gpy=gpd*365;
+    var wM=(gpm/1000)*WATER_RATE,sM=isOut?0:(gpm/1000)*SEWER_RATE,cM=wM+sM,cY=cM*12;
+    document.getElementById("er-gpd").textContent=fmt(gpd,1);
+    document.getElementById("er-gpm").textContent=fmt(gpm,0);
+    document.getElementById("er-monthly").textContent=fmt(cM,2);
+    document.getElementById("er-yearly").textContent=fmt(cY,2);
+    document.getElementById("er-water-m").textContent=fmt(wM,2);
+    document.getElementById("er-sewer-m").textContent=fmt(sM,2);
+    document.getElementById("er-irrig-note").style.display=isOut?"block":"none";
+    var winter=document.getElementById("ec-winter").checked;
+    var wn=document.getElementById("er-winter-note"),sn=document.getElementById("er-summer-note");
+    if(!isOut&&winter){
+      document.getElementById("er-wqa-impact").textContent=fmt((gpm/1000)*SEWER_RATE*12,2);
+      wn.style.display="block";sn.style.display="none";
+    } else {
+      wn.style.display="none";sn.style.display=(!isOut)?"block":"none";
+    }
+    document.getElementById("er-result").style.display=gpd>0?"block":"none";
+  }
+
+  document.addEventListener("DOMContentLoaded",function(){
+    document.getElementById("eb-drip").addEventListener("click",function(){setType("drip");});
+    document.getElementById("eb-toilet").addEventListener("click",function(){setType("toilet");});
+    document.getElementById("eb-trickle").addEventListener("click",function(){setType("trickle");});
+    document.getElementById("eb-irrigation").addEventListener("click",function(){setType("irrigation");});
+    document.querySelectorAll(".drip-btn").forEach(function(b){
+      b.addEventListener("click",function(){setDrip(parseInt(b.getAttribute("data-drips")));});
+    });
+    ["ec-drips","ec-toilet-gpd","ec-trickle-gph","ec-irrig-gph","ec-fixtures"].forEach(function(id){
+      var el=document.getElementById(id);if(el)el.addEventListener("input",calc);
+    });
+    document.getElementById("ec-winter").addEventListener("change",calc);
+    setType("drip");
+  });
+})();
+</script>
+
+<h2>Loveland Leak Cost Calculator</h2>
+
+<input type="hidden" id="ec-type" value="drip">
+
+<div class="type-btns">
+  <button id="eb-drip" class="type-btn active" type="button" aria-pressed="true">Dripping faucet</button>
+  <button id="eb-toilet" class="type-btn" type="button" aria-pressed="false">Running toilet</button>
+  <button id="eb-trickle" class="type-btn" type="button" aria-pressed="false">Trickle/stream</button>
+  <button id="eb-irrigation" class="type-btn" type="button" aria-pressed="false">Irrigation</button>
+</div>
+
+<div id="er-drip" style="display:block">
+  <div class="tool-row">
+    <label class="tool-label">Drip rate</label>
+    <div class="drip-btns">
+      <button class="drip-btn" type="button" data-drips="10">Slow 10/min</button>
+      <button class="drip-btn active" type="button" data-drips="60">Steady 60/min</button>
+      <button class="drip-btn" type="button" data-drips="120">Fast 120/min</button>
+    </div>
+    <input class="tool-input" id="ec-drips" type="number" min="1" step="1" value="60" style="margin-top:.5rem;width:120px" placeholder="drips/min">
+  </div>
+</div>
+<div id="er-toilet" class="hidden-row">
+  <div class="tool-row">
+    <label class="tool-label" for="ec-toilet-gpd">Gallons per day (running toilet)</label>
+    <input class="tool-input" id="ec-toilet-gpd" type="number" min="1" step="1" value="480" style="width:110px">
+  </div>
+</div>
+<div id="er-trickle" class="hidden-row">
+  <div class="tool-row">
+    <label class="tool-label" for="ec-trickle-gph">Gallons per hour</label>
+    <input class="tool-input" id="ec-trickle-gph" type="number" min="0.1" step="0.1" value="1" style="width:110px">
+  </div>
+</div>
+<div id="er-irrigation" class="hidden-row">
+  <div class="tool-row">
+    <label class="tool-label" for="ec-irrig-gph">Gallons per hour (irrigation)</label>
+    <input class="tool-input" id="ec-irrig-gph" type="number" min="1" step="1" value="60" style="width:110px">
+  </div>
+</div>
+
+<div class="fixture-row">
+  <label for="ec-fixtures">Fixtures leaking:</label>
+  <input class="fixture-input" id="ec-fixtures" type="number" min="1" max="10" step="1" value="1">
+</div>
+
+<div class="toggle-row">
+  <span class="toggle-switch">
+    <input type="checkbox" id="ec-winter">
+    <span class="toggle-slider"></span>
+  </span>
+  December, January, or February (WQA window)
+</div>
+
+<div id="er-result" style="display:none">
+<div class="result-live">
+  <div class="result-big">$<span id="er-monthly">0.00</span>/mo</div>
+  <div class="result-sub">Water + wastewater on Loveland Utilities bill</div>
+  <div class="result-row"><span>Gallons per day</span><strong><span id="er-gpd">0</span></strong></div>
+  <div class="result-row"><span>Gallons per month</span><strong><span id="er-gpm">0</span></strong></div>
+  <div class="result-row"><span>Annual cost</span><strong>$<span id="er-yearly">0.00</span>/yr</strong></div>
+  <div class="result-row"><span>Water ($4.27/1,000 gal)</span><strong>$<span id="er-water-m">0.00</span>/mo</strong></div>
+  <div class="result-row"><span>Wastewater ($6.21/1,000 gal)</span><strong>$<span id="er-sewer-m">0.00</span>/mo</strong></div>
+  <div id="er-irrig-note" class="note" style="display:none">Outdoor irrigation leaks do not affect wastewater charges. Only the water rate applies.</div>
+  <div id="er-winter-note" class="warn" style="display:none">A leak in Dec-Jan-Feb inflates your WQA and raises wastewater charges for the next year. Added sewer impact: about $<span id="er-wqa-impact">0.00</span> over 12 months.</div>
+  <div id="er-summer-note" class="note" style="display:none">Outside Dec-Jan-Feb, both water and wastewater rates apply to indoor leaks at actual monthly use.</div>
+</div>
+<a class="btn-cta" href="tel:+13035523896">✆ (303) 552-3896 | Fix the Leak</a>
+</div>
+
+<div class="powered">Powered by <a href="https://lovelandleakrepairpros.com" rel="dofollow" target="_blank">Loveland Leak Repair Pros</a> · 2026 Loveland Utilities rates</div>
+</body>
+</html>
