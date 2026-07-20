@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /privacy/
-
-Sitemap: https://lovelandleakrepairpros.com/sitemap.xml
