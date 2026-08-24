@@ -602,3 +602,10 @@ h3 { margin: 1.1rem 0 0.4rem; }
 .footer-social a[href*="facebook"]:hover { background: #1877f2; border-color: #1877f2; color: #fff; }
 /* Instagram hover */
 .footer-social a[href*="instagram"]:hover { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); border-color: transparent; color: #fff; }
+
+/* WDFM expansion - reusable table pattern for standard content sections */
+.section .info-table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.92rem}
+.section .info-table thead tr{background:var(--primary);color:#fff}
+.section .info-table th,.section .info-table td{padding:.65rem .85rem;border:1px solid var(--border);text-align:left}
+.section .info-table tbody tr:nth-child(even){background:var(--bg-alt)}
+.section .info-table caption{caption-side:bottom;font-size:.8rem;color:var(--text-light);padding-top:.5rem;text-align:left}
