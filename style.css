@@ -609,3 +609,5 @@ h3 { margin: 1.1rem 0 0.4rem; }
 .section .info-table th,.section .info-table td{padding:.65rem .85rem;border:1px solid var(--border);text-align:left}
 .section .info-table tbody tr:nth-child(even){background:var(--bg-alt)}
 .section .info-table caption{caption-side:bottom;font-size:.8rem;color:var(--text-light);padding-top:.5rem;text-align:left}
+.sibling-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem 1.5rem}
+.sibling-links li a{color:var(--primary);font-weight:600}
